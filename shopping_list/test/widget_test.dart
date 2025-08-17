@@ -1,30 +1,19 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
+// Basic smoke tests for app titles without hitting network.
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:shopping_list/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  // Since ShoppingListApp requires Supabase init, we only test the static title
+  // of MissingConfigApp which does not require network.
+  testWidgets('MissingConfigApp shows setup title', (WidgetTester tester) async {
+    await tester.pumpWidget(const MissingConfigApp());
+    expect(find.text('Shopping List - Setup'), findsOneWidget);
+  });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  // Optional: Ensure MaterialApp builds for ShoppingListApp widget tree title.
+  testWidgets('ShoppingListApp has title', (WidgetTester tester) async {
+    // Wrap with Directionality if necessary; here MaterialApp is inside
+    await tester.pumpWidget(const ShoppingListApp());
+    expect(find.text('Shopping List'), findsOneWidget);
   });
 }

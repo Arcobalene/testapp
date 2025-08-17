@@ -13,6 +13,9 @@ create table if not exists public.shopping_items (
 
 alter table public.shopping_items enable row level security;
 
+-- Enable realtime replication for this table
+alter publication supabase_realtime add table public.shopping_items;
+
 -- Allow owners to do everything with their rows
 create policy if not exists "Enable read for owners"
 	on public.shopping_items
